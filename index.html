@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bustautomation, apresentações</title>
+<meta name="description" content="Três apresentações interativas com marcas fictícias.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DF4331">
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(fontes/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+:root{--v:#DF4331;--t:#170D0A;--c:#F7EFE4;--m:clamp(18px,4vw,64px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--v);color:var(--t);font-family:Archivo,system-ui,sans-serif;font-size:clamp(17px,1.25vw,20px);line-height:1.45;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:5px;border-radius:4px}
+h1,h2,h3{font-weight:850;letter-spacing:-.035em;line-height:.95;text-wrap:balance}
+.abre{position:relative;height:100svh;min-height:600px;max-height:1100px;overflow:hidden}
+.abre img{position:absolute;right:-2vw;bottom:-7%;height:104%;width:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 22%),linear-gradient(transparent,#000 14%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 22%),linear-gradient(transparent,#000 14%,#000 88%,transparent);mask-composite:intersect;will-change:transform}
+.abre .n{position:absolute;left:var(--m);top:22px;font-weight:900;font-size:26px;letter-spacing:-.035em;z-index:2}
+.abre div{position:absolute;left:var(--m);bottom:clamp(26px,7vh,76px);max-width:min(12.4em,62vw);z-index:2;font-size:clamp(46px,7.4vw,124px)}
+.abre h1{font-size:1em;color:var(--c)}
+.abre p{font-size:clamp(17px,1.4vw,22px);margin-top:24px;max-width:27em;font-weight:560}
+.obras{background:var(--t);color:var(--c);padding:clamp(50px,9vh,120px) var(--m)}
+.obra{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(22px,4vw,70px);align-items:end;text-decoration:none;padding:clamp(24px,5vh,56px) 0}
+.obra:nth-child(2){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}.obra:nth-child(2) .tela{order:2}
+.tela{overflow:hidden;border-radius:14px;aspect-ratio:1.6}
+.tela img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.obra:hover img{transform:scale(1.045)}
+.obra h2{font-size:clamp(38px,5.4vw,92px)}
+.obra p{margin:16px 0 20px;max-width:23em}
+.obra span{font-weight:750;border-bottom:3px solid var(--v);padding-bottom:3px}
+.obra:hover span{color:var(--v)}
+.ref{background:var(--c);padding:clamp(60px,11vh,140px) var(--m)}
+.ref h2{font-size:clamp(38px,5.6vw,96px);max-width:12em}
+.ref>p{margin-top:22px;max-width:36em}
+.ref article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.25fr);gap:14px 40px;border-top:3px solid;padding:24px 0 34px;margin-top:clamp(30px,5vh,56px)}
+.ref article+article{margin-top:0}
+.ref h3{font-size:clamp(26px,2.6vw,42px)}.ref small{font-size:.86em;display:block;margin-top:8px}
+.ref b{display:block;font-weight:800;margin-bottom:4px}
+footer{background:var(--t);color:var(--c);padding:26px var(--m);font-size:.88em}
+@media(max-width:760px){
+ .abre img{height:70%;bottom:auto;top:-1%;right:-24vw}.abre div{max-width:none;right:var(--m);font-size:12.6vw}
+ .obra,.obra:nth-child(2),.ref article{grid-template-columns:minmax(0,1fr)}.obra:nth-child(2) .tela{order:0}.obra{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="abre"><img src="capa/busto.webp" alt="Busto de mármore com uma câmera presa a um braço mecânico" width="1400" height="1750" id="b"><span class="n">Bustautomation</span>
+<div><h1>Três marcas que não existem.</h1><p>Três apresentações para abrir, mexer e mandar para o cliente. Funcionam no celular e no computador.</p></div></section>
+
+<section class="obras" aria-label="Apresentações">
+<a class="obra" href="queda-livre/"><div class="tela"><img src="capa/ql.webp" alt="Hambúrguer desmontado caindo do céu na frente do título Queda Livre" width="1400" height="875"></div><div><h2>Queda Livre</h2><p>Hamburgueria. Role a página e o lanche cai quatro mil metros, se monta no ar e pousa no prato.</p><span>Abrir a queda</span></div></a>
+<a class="obra" href="dois-turnos/"><div class="tela"><img src="capa/dt.webp" alt="Bar de esquina à noite com letreiro de neon Dois Turnos" width="1400" height="875"></div><div><h2>Dois Turnos</h2><p>Café de dia, bar à noite. Arraste o sol: a esquina, o cardápio e o letreiro mudam com a hora.</p><span>Abrir a esquina</span></div></a>
+<a class="obra" href="fiapo/"><div class="tela"><img src="capa/fi.webp" alt="A palavra Fiapo coberta de pelo, meio tosada por uma máquina" width="1400" height="875"></div><div><h2>Fiapo</h2><p>Banho e tosa. O nome da marca está debaixo do pelo. Passe a máquina com o dedo ou com o mouse.</p><span>Abrir a tosa</span></div></a>
+</section>
+
+<section class="ref">
+<h2>De onde veio a ideia.</h2>
+<p>Antes de desenhar, abrimos três sites premiados pelo Awwwards em 2026. A lição foi de método. Nada foi copiado: textos, imagens e código daqui são próprios.</p>
+<article><div><h3>Oryzo AI</h3><small>Lusion. Site do mês, abril de 2026. <a href="https://oryzo.ai">oryzo.ai</a></small></div><p><b>O que faz bem</b>Um único objeto fica no centro da tela enquanto a página rola. Cada frase é sobre ele.</p><p><b>Virou aqui</b>O hambúrguer da Queda Livre, que nunca sai da tela até pousar.</p></article>
+<article><div><h3>ERA Residence</h3><small>The First The Last. Site do mês, agosto de 2026. <a href="https://www.era-residence.com/">era-residence.com</a></small></div><p><b>O que faz bem</b>Oferece uma chave de dia e noite para o mesmo lugar. O lugar vende sozinho.</p><p><b>Virou aqui</b>A esquina da Dois Turnos, com relógio na mão de quem visita.</p></article>
+<article><div><h3>Grids</h3><small>Obys. Site do mês, novembro de 2026. <a href="https://grids03.obys.agency/">grids03.obys.agency</a></small></div><p><b>O que faz bem</b>O título gigante é o próprio espetáculo. O resto é lista bem organizada, com número e duração.</p><p><b>Virou aqui</b>O nome da Fiapo como brinquedo e a lista de serviços com tempo e preço.</p></article>
+</section>
+</main>
+<footer>As marcas Queda Livre, Dois Turnos e Fiapo são fictícias. Imagens criadas com inteligência artificial.</footer>
+<script>
+const b=document.getElementById('b');if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let x=0,y=0,u=0,v=0;addEventListener('pointermove',e=>{x=e.clientX/innerWidth-.5;y=e.clientY/innerHeight-.5});(function q(){u+=(x-u)*.06;v+=(y-v)*.06;if(scrollY<innerHeight)b.style.transform=`translate(${-u*26}px,${-v*16+scrollY*.12}px)`;requestAnimationFrame(q)})()}
+document.fonts.ready.then(()=>document.body.dataset.ok=1);
+</script>
+</body>
+</html>

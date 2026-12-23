@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiapo, banho e tosa</title>
+<meta name="description" content="Apresentação interativa de uma marca fictícia de banho e tosa.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EA9DA7">
+<link rel="preload" href="../fontes/modak.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Modak;src:url(../fontes/modak.woff2) format("woff2");font-display:block}
+@font-face{font-family:Onest;src:url(../fontes/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--rosa:#EA9DA7;--cafe:#3A1608;--caramelo:#C67F3A;--espuma:#FFF6EE;--m:clamp(18px,4vw,64px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--rosa);color:var(--cafe);font-family:Onest,system-ui,sans-serif;font-size:clamp(17px,1.25vw,20px);line-height:1.45;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cafe);outline-offset:4px;border-radius:6px}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(38px,6.2vw,100px)}
+.topo{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px var(--m);font-weight:650}
+.topo nav{display:flex;gap:clamp(14px,2vw,30px)}
+.topo a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.topo a:hover{border-color:currentColor}
+.marca{font-family:Modak;font-size:30px;line-height:1;font-weight:400;letter-spacing:0}
+
+/* tosa do nome */
+.abre{position:relative;height:100svh;min-height:560px;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.abre .area{position:relative;margin-top:64px;touch-action:pan-y;cursor:none}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+#solto,#chao{pointer-events:none;height:100%}
+.abre>#chao,.abre>#solto{z-index:3}
+.legenda{position:relative;z-index:4;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 40px;padding:0 var(--m) clamp(22px,4vh,44px)}
+.legenda h1{font-size:clamp(30px,4.2vw,66px);max-width:15em}
+.medidor{font-variant-numeric:tabular-nums;font-weight:650;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.medidor b{font-size:clamp(30px,3.4vw,52px);font-weight:800;letter-spacing:-.03em;min-width:2.6em;text-align:right}
+.bt{border:0;background:var(--cafe);color:var(--espuma);border-radius:99px;padding:13px 22px;font-weight:650;min-height:48px}
+.bt:hover{background:#5a2612}
+.bt.vaz{background:none;color:var(--cafe);box-shadow:inset 0 0 0 2px var(--cafe)}
+.bt.vaz:hover{background:rgba(58,22,8,.1)}
+#maq{position:fixed;left:0;top:0;width:86px;z-index:20;pointer-events:none;opacity:0;transition:opacity .2s;will-change:transform;filter:drop-shadow(0 10px 10px rgba(58,22,8,.28))}
+#maq.on{opacity:1}
+
+/* antes e depois */
+.bolacha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(20px,5vw,90px);padding:clamp(60px,10vh,140px) 0 0 var(--m);background:radial-gradient(46% 62% at 76% 50%,#F3A7B1,rgba(243,167,177,0))}
+.bolacha p{max-width:26em;margin-top:22px}
+.foto{position:relative;aspect-ratio:4/5;touch-action:pan-y;cursor:none;-webkit-mask:linear-gradient(90deg,transparent,#000 24%,#000 86%,transparent),linear-gradient(transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 24%,#000 86%,transparent),linear-gradient(transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.placar{display:flex;gap:14px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.placar output{font-weight:800;font-size:clamp(26px,2.6vw,40px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+
+/* serviços */
+.serv{padding:clamp(70px,13vh,170px) var(--m)}
+.serv ol{list-style:none;padding:0;margin-top:clamp(30px,6vh,70px)}
+.serv li{position:relative;display:grid;grid-template-columns:3.2em minmax(0,1fr) 7em 6em;gap:0 24px;align-items:baseline;padding:24px 0 52px}
+.serv li strong{font-size:clamp(28px,4.4vw,70px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.serv li small{font-size:1em;display:block;margin-top:8px;max-width:32em}
+.serv li span{font-variant-numeric:tabular-nums}
+.serv li .pr{font-weight:800;font-size:clamp(20px,1.9vw,30px);text-align:right}
+.serv svg{position:absolute;left:0;bottom:0;width:100%;height:46px;overflow:visible;pointer-events:none}
+.serv svg path{stroke-width:2;fill:none;stroke-linecap:round;transform-origin:bottom;transform:scaleY(.1);transition:transform .7s cubic-bezier(.2,1.5,.4,1)}
+.serv li:hover svg path,.serv li.viu svg path{transform:scaleY(1)}
+.serv li.viu:hover svg path{transform:scaleY(.1);transition-duration:.18s}
+.serv svg line{stroke:var(--cafe);stroke-width:2}
+
+/* conta */
+.conta{background:var(--cafe);color:var(--espuma);padding:clamp(64px,11vh,150px) var(--m);position:relative}
+.conta .grade{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,110px);margin-top:clamp(28px,5vh,60px);align-items:end}
+#amostra{position:relative;width:100%;height:clamp(170px,24vw,320px);inset:auto}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin-top:6px;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:#8b4b2b}
+input[type=range]::-moz-range-track{height:6px;border-radius:9px;background:#8b4b2b}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;margin-top:-17px;border-radius:50%;background:var(--rosa);border:6px solid var(--espuma)}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--rosa);border:6px solid var(--espuma)}
+.conta :focus-visible{outline-color:var(--rosa)}
+.portes{display:flex;gap:10px;border:0;padding:0;flex-wrap:wrap}
+.portes legend{margin-bottom:12px;padding:0}
+.portes label{position:relative}
+.portes input{position:absolute;opacity:0;inset:0}
+.portes span{display:block;padding:12px 22px;border-radius:99px;box-shadow:inset 0 0 0 2px #8b4b2b;font-weight:650;cursor:pointer}
+.portes input:checked+span{background:var(--rosa);color:var(--cafe);box-shadow:none}
+.portes input:focus-visible+span{outline:3px solid var(--espuma);outline-offset:3px}
+.total{margin-top:30px}
+.total b{display:block;font-size:clamp(64px,10vw,168px);line-height:.9;font-weight:800;letter-spacing:-.05em}
+.total p{margin-top:16px;max-width:24em;min-height:3em}
+
+/* pug */
+.pug{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;background:#DE949C}
+.pug img{width:100%;display:block;grid-column:2;grid-row:1;aspect-ratio:1.15;object-fit:cover;object-position:50% 20%;-webkit-mask:linear-gradient(90deg,transparent,#000 48%);mask:linear-gradient(90deg,transparent,#000 48%)}
+.pug div{grid-column:1;grid-row:1;padding:0 0 clamp(40px,9vh,110px) var(--m);z-index:1}
+.pug p{margin:22px 0 26px;max-width:24em}
+footer{padding:26px var(--m);display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between;background:var(--cafe);color:var(--espuma);font-size:.88em}
+#aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);background:var(--espuma);color:var(--cafe);padding:16px 22px;border-radius:16px;font-weight:600;transition:transform .45s cubic-bezier(.2,1.3,.4,1),visibility 0s .45s;visibility:hidden;z-index:40;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 12px 40px rgba(58,22,8,.3)}
+#aviso.on{transform:translate(-50%,0);visibility:visible;transition-delay:0s}
+@media(max-width:760px){
+ .topo nav a:nth-child(2){display:none}
+ .bolacha{grid-template-columns:1fr;padding:56px 0 0}.bolacha>div:first-child{padding:0 var(--m)}
+ .foto{-webkit-mask:linear-gradient(transparent,#000 8%,#000 90%,transparent);mask:linear-gradient(transparent,#000 8%,#000 90%,transparent)}
+ .serv li{grid-template-columns:2em minmax(0,1fr) auto;gap:0 12px;padding:18px 0 62px}#maq{width:62px}
+ .serv li .pr{grid-column:3;grid-row:1}.serv li .tp{grid-column:2;grid-row:2;margin-top:6px}
+ .conta .grade{grid-template-columns:1fr}
+ .pug{grid-template-columns:1fr}.pug img{grid-column:1;grid-row:2;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}.pug div{padding:64px var(--m) 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="topo">
+ <a class="marca" href="#inicio" aria-label="Fiapo, início">Fiapo</a>
+ <nav aria-label="Seções"><a href="#servicos">Serviços</a><a href="#bolacha">Antes e depois</a><a href="#conta">Preço</a></nav>
+</header>
+
+<main id="inicio">
+<section class="abre" aria-label="Tose o nome da marca">
+ <div class="area" id="area"><canvas id="pelo" role="img" aria-label="A palavra Fiapo coberta de pelo caramelo"></canvas></div>
+ <canvas id="chao" aria-hidden="true"></canvas><canvas id="solto" aria-hidden="true"></canvas>
+ <div class="legenda">
+  <h1 id="frase">Tem uma marca aí embaixo. Passe a máquina.</h1>
+  <div class="medidor"><b id="pct">0%</b><span id="tempo">tosado</span><button class="bt vaz" id="som" aria-pressed="false">Ligar o som</button></div>
+ </div>
+</section>
+
+<section class="bolacha" id="bolacha">
+ <div>
+  <h2>O Bolacha chegou tapete.</h2>
+  <p>Oito meses sem tosa e a suspeita, nunca confirmada, de que havia um controle remoto ali dentro. Passe a máquina e veja quem estava embaixo.</p>
+  <div class="placar"><output id="pctb">0% cachorro</output><button class="bt vaz" id="volta">Bagunçar de novo</button></div>
+ </div>
+ <div class="foto" id="foto"><img src="midia/dog2.webp" alt="Cachorro vira-lata caramelo tosado, de boca aberta e olhos à mostra" width="1200" height="1500"><canvas id="antes" aria-label="O mesmo cachorro coberto de pelo comprido" role="img"></canvas></div>
+</section>
+
+<section class="serv" id="servicos">
+ <h2>O que a gente faz com pelo.</h2>
+ <ol>
+  <li><span>01</span><div><strong>Banho</strong><small>Água morna, dois xampus e uma conversa franca.</small></div><span class="tp">40 min</span><span class="pr">R$ 65</span></li>
+  <li><span>02</span><div><strong>Tosa higiênica</strong><small>Pata, barriga e o lugar que ninguém comenta.</small></div><span class="tp">25 min</span><span class="pr">R$ 45</span></li>
+  <li><span>03</span><div><strong>Tosa completa</strong><small>Sai outro cachorro. Traga foto do antigo.</small></div><span class="tp">80 min</span><span class="pr">R$ 120</span></li>
+  <li><span>04</span><div><strong>Desembolo</strong><small>Nó por nó, com pausa para petisco.</small></div><span class="tp">30 min</span><span class="pr">R$ 50</span></li>
+  <li><span>05</span><div><strong>Unha e ouvido</strong><small>Rápido. Ele finge que doeu.</small></div><span class="tp">15 min</span><span class="pr">R$ 30</span></li>
+ </ol>
+</section>
+
+<section class="conta" id="conta">
+ <h2>Quanto pelo tem o seu?</h2>
+ <div class="grade">
+  <div><canvas id="amostra" aria-hidden="true"></canvas>
+   <label for="quanto">Do carpete ao tapete felpudo</label>
+   <input id="quanto" type="range" min="0" max="100" value="38">
+  </div>
+  <div>
+   <fieldset class="portes"><legend>Tamanho do cachorro</legend>
+    <label><input type="radio" name="p" value="60"><span>Pequeno</span></label>
+    <label><input type="radio" name="p" value="82" checked><span>Médio</span></label>
+    <label><input type="radio" name="p" value="112"><span>Grande</span></label>
+   </fieldset>
+   <div class="total" aria-live="polite"><b id="valor"></b><p id="obs"></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="pug">
+ <img src="midia/pug.webp" alt="Pug enrolado numa toalha branca, com espuma na cabeça" width="1200" height="990" loading="lazy">
+ <div><h2>Pug a gente só lava.</h2><p>Não tem o que tosar. Em compensação, tem o que aspirar: ele não solta pelo, ele distribui.</p><button class="bt" id="marcar">Marcar um horário</button></div>
+</section>
+</main>
+<footer><span>Fiapo é uma marca fictícia, criada para demonstração.</span><a href="../">Ver as outras apresentações</a></footer>
+<div id="aviso" role="status"></div>
+
+<svg id="maq" viewBox="0 0 86 150" aria-hidden="true"><g id="vib"><path d="M12 2h62v14H12z" fill="#D9DDE2"/><path d="M12 2v-0M15 0v10M22 0v10M29 0v10M36 0v10M43 0v10M50 0v10M57 0v10M64 0v10M71 0v10" stroke="#7d858f" stroke-width="3"/><path d="M14 16h58l-4 22H18z" fill="#aab1ba"/><path d="M18 38h50c6 34 4 66-4 104a10 10 0 0 1-10 8H32a10 10 0 0 1-10-8C14 104 12 72 18 38z" fill="#3A1608"/><rect x="36" y="62" width="14" height="28" rx="7" fill="#EA9DA7"/><path d="M28 112h30M29 120h28M30 128h26" stroke="#6d3420" stroke-width="3" stroke-linecap="round"/></g></svg>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TONS=['#8f5222','#a8642a','#bd7733','#cf8b42','#dca058','#e7b474'];
+const R=(a,b)=>a+Math.random()*(b-a);
+let brilho=null; // som
+/* ---------- tufos que caem ---------- */
+const solto=$('#solto'),chao=$('#chao'),abre=$('.abre');let sx=solto.getContext('2d'),gx=chao.getContext('2d'),tufos=[],SW=0,SH=0,D=1;
+function medeAbre(){const r=abre.getBoundingClientRect();SW=r.width;SH=r.height;for(const c of[solto,chao]){c.width=SW*D;c.height=SH*D;c.getContext('2d').setTransform(D,0,0,D,0,0)}}
+function desenhaTufo(c,t){c.save();c.translate(t.x,t.y);c.rotate(t.a);c.lineCap='round';for(const f of t.f){c.strokeStyle=f.c;c.lineWidth=f.w;c.beginPath();c.moveTo(f.x,f.y);c.quadraticCurveTo(f.mx,f.my,f.ex,f.ey);c.stroke()}c.restore()}
+function novoTufo(x,y,vx,L){if(tufos.length>170)return;const f=[];for(let i=0;i<5;i++){const a=R(-.5,.5),l=L*R(.6,1.05);f.push({x:R(-4,4),y:R(-3,3),mx:Math.sin(a)*l*.6+R(-5,5),my:l*.5,ex:Math.sin(a+R(-.6,.6))*l,ey:l,w:R(1.1,2.1),c:TONS[1+Math.random()*5|0]})}
+ tufos.push({x,y,vx:vx*.12+R(-1.2,1.2),vy:R(-2.6,-.4),a:R(0,6.3),va:R(-.09,.09),b:R(0,6.3),f})}
+/* ---------- nome coberto de pelo ---------- */
+const cv=$('#pelo'),cx=cv.getContext('2d');let W,H,fios=[],malha=new Map(),CEL=44,cort=0,Lmax=40,letras=[],sujo=null,comecou=0,fim=false,base=document.createElement('canvas');
+const chave=(i,j)=>i*1000+j;
+function montar(){
+ D=Math.min(devicePixelRatio||1,2);medeAbre();const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0);
+ const linhas=W<760?['FIA','PO']:['FIAPO'];
+ const m=document.createElement('canvas');m.width=W;m.height=H;const o=m.getContext('2d',{willReadFrequently:true});
+ o.font='200px Modak';let mw=0,as=0;for(const t of linhas){const q=o.measureText(t);mw=Math.max(mw,q.width);as=Math.max(as,q.actualBoundingBoxAscent)}
+ const gap=.1;const fs=200*Math.min(W*(W<760?.86:.9)/mw,(H*(W<760?.86:.84))/(as*(linhas.length+gap*(linhas.length-1))));
+ const alt=as*fs/200,tot=alt*(linhas.length+gap*(linhas.length-1));Lmax=Math.max(20,Math.min(50,alt*.15));
+ letras=linhas.map((t,i)=>({t,x:W/2,y:(H-tot)/2+alt+i*alt*(1+gap)-(W<760?6:0),fs}));
+ const pinta=(c)=>{c.font=fs+'px Modak';c.textAlign='center';for(const l of letras)c.fillText(l.t,l.x,l.y)};
+ o.fillStyle='#000';pinta(o);const px=o.getImageData(0,0,W|0,H|0).data,wi=W|0,hi=H|0;
+ // base tosada
+ base.width=W*D;base.height=H*D;const b=base.getContext('2d');b.setTransform(D,0,0,D,0,0);b.fillStyle='#6B2A12';pinta(b);
+ fios=[];malha.clear();cort=0;fim=false;comecou=0;
+ const esp=W<760?2.9:3.5;b.lineCap='round';b.lineWidth=1.1;
+ for(let y=hi-1;y>0;y-=esp)for(let x=0;x<wi;x+=esp){const X=x+R(-esp,esp)*.7,Y=y+R(-esp,esp)*.7;const p=((Y|0)*wi+(X|0))*4+3;if(!(px[p]>120))continue;
+  const n=Math.sin(X*.013+Y*.006)*.55+Math.sin(X*.031-Y*.021+2)*.42+R(-.34,.34),a=Math.PI/2+n+(X/W-.5)*.5,l=Lmax*R(.62,1.12);
+  const f={x:X,y:Y,l,w:R(1,2.1),c:TONS[Math.max(0,Math.min(5,(2.6+Math.sin(X*.04+Y*.03)*1.1+R(-1.9,1.9))|0))],mx:Math.cos(a)*l*.55+R(-3,3),my:Math.sin(a)*l*.5,ex:Math.cos(a+n*.5)*l,ey:Math.sin(a)*l*.95+l*.12,ok:1};
+  const k=chave(X/CEL|0,Y/CEL|0);if(!malha.has(k))malha.set(k,[]);malha.get(k).push(f);f.i=fios.length;fios.push(f);
+  if(Math.random()<.35){b.strokeStyle=Math.random()<.5?'#8a4422':'#7a3519';b.beginPath();b.moveTo(X,Y);b.lineTo(X+Math.cos(a)*3.4,Y+Math.sin(a)*3.4);b.stroke()}}
+ cx.clearRect(0,0,W,H);cx.drawImage(base,0,0,W,H);cx.lineCap='round';for(const f of fios)risca(f);
+ $('#pct').textContent='0%';$('#tempo').textContent='tosado';$('#frase').textContent='Tem uma marca aí embaixo. Passe a máquina.'}
+function risca(f){cx.strokeStyle=f.c;cx.lineWidth=f.w;cx.beginPath();cx.moveTo(f.x,f.y);cx.quadraticCurveTo(f.x+f.mx,f.y+f.my,f.x+f.ex,f.y+f.ey);cx.stroke()}
+function cortar(x,y,vx){const r=Math.max(26,Lmax*1.05);let n=0;const i0=(x-r)/CEL|0,i1=(x+r)/CEL|0,j0=(y-r)/CEL|0,j1=(y+r)/CEL|0;
+ for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)for(const f of malha.get(chave(i,j))||[])if(f.ok&&(f.x-x)**2+(f.y-y)**2<r*r){f.ok=0;n++;cort++}
+ if(!n)return 0;if(!comecou)comecou=performance.now();
+ const g=r+Lmax*1.4,q=sujo;sujo=q?{a:Math.min(q.a,x-g),b:Math.min(q.b,y-g),c:Math.max(q.c,x+g),d:Math.max(q.d,y+g)}:{a:x-g,b:y-g,c:x+g,d:y+g};
+ const oy=cv.offsetParent.offsetTop;for(let k=0;k<Math.min(5,1+n/26);k++)novoTufo(x+R(-r,r)*.7,y+oy+R(-r,r)*.5,vx,Lmax);
+ return n}
+function repinta(){if(!sujo)return;let{a,b,c,d}=sujo;sujo=null;a=Math.max(0,a|0);b=Math.max(0,b|0);c=Math.min(W,Math.ceil(c));d=Math.min(H,Math.ceil(d));if(c<=a||d<=b)return;
+ cx.save();cx.beginPath();cx.rect(a,b,c-a,d-b);cx.clip();cx.clearRect(a,b,c-a,d-b);cx.drawImage(base,a*D,b*D,(c-a)*D,(d-b)*D,a,b,c-a,d-b);
+ const l=[];for(let i=(a-Lmax*1.4)/CEL|0;i<=c/CEL+1;i++)for(let j=(b-Lmax*1.4)/CEL|0;j<=d/CEL+1;j++)for(const f of malha.get(chave(i,j))||[])if(f.ok)l.push(f);
+ l.sort((p,q)=>p.i-q.i);for(const f of l)risca(f);cx.restore();
+ const p=cort/fios.length;$('#pct').textContent=Math.round(p*100)+'%';
+ if(p>.93&&!fim){fim=true;for(const f of fios)f.ok=0;cort=fios.length;cx.clearRect(0,0,W,H);cx.drawImage(base,0,0,W,H);const s=Math.max(1,Math.round((performance.now()-comecou)/1000));
+  $('#pct').textContent='100%';$('#tempo').textContent='em '+s+' s';$('#frase').textContent='Você levou '+s+' segundos. A gente leva 80 minutos, mas dá petisco.'}}
+/* ---------- Bolacha ---------- */
+const an=$('#antes'),ax=an.getContext('2d',{willReadFrequently:true}),foto=$('#foto'),img=new Image();let AW,AH,cel=[],nb=0;const NC=16,NL=20;
+function montaCao(){const r=foto.getBoundingClientRect();if(!r.width)return;AW=r.width;AH=r.height;an.width=AW*D;an.height=AH*D;ax.setTransform(D,0,0,D,0,0);ax.globalCompositeOperation='source-over';ax.drawImage(img,0,0,AW,AH);cel=new Uint8Array(NC*NL);nb=0;$('#pctb').textContent='0% cachorro'}
+function tosaCao(x,y){ax.globalCompositeOperation='destination-out';ax.lineCap='round';const r=AW*.075;ax.fillStyle='#000';ax.beginPath();ax.arc(x,y,r*.8,0,7);ax.fill();ax.strokeStyle='#000';for(let i=0;i<46;i++){const a=R(0,6.3),l=r*R(.8,1.35);ax.lineWidth=R(1,3.2);ax.beginPath();ax.moveTo(x+Math.cos(a)*r*.6,y+Math.sin(a)*r*.6);ax.lineTo(x+Math.cos(a+.25)*l,y+Math.sin(a+.25)*l+4);ax.stroke()}
+ let n=0;for(let i=0;i<NC;i++)for(let j=0;j<NL;j++){const px=(i+.5)*AW/NC,py=(j+.5)*AH/NL;if(!cel[i+j*NC]&&(px-x)**2+(py-y)**2<r*r*1.2){cel[i+j*NC]=1;if(dentro(i,j)){nb++;n++}}}
+ $('#pctb').textContent=Math.min(100,Math.round(nb/totCao*108))+'% cachorro';return n}
+const dentro=(i,j)=>{const x=(i+.5)/NC,y=(j+.5)/NL;return y>.08&&x>.17&&x<.86&&(y>.5||Math.abs(x-.49)<.33)};let totCao=0;for(let i=0;i<NC;i++)for(let j=0;j<NL;j++)if(dentro(i,j))totCao++;
+/* ---------- máquina e ponteiro ---------- */
+const maq=$('#maq'),vib=$('#vib');let mira={x:-200,y:0},pos={x:-200,y:0,a:0},zum=0,ult=null,alvo=null;
+function traço(el,fn){const go=e=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;mira={x:e.clientX,y:e.clientY};maq.classList.add('on');
+  if(e.pointerType==='mouse'||e.pressure>0||e.buttons){const a=ult&&ult.el===el?ult:{x,y},d=Math.hypot(x-a.x,y-a.y),k=Math.max(1,Math.ceil(d/16));let n=0;for(let i=1;i<=k;i++)n+=fn(a.x+(x-a.x)*i/k,a.y+(y-a.y)*i/k,x-a.x);if(n)zum=1}ult={x,y,el}};
+ el.addEventListener('pointermove',go);el.addEventListener('pointerdown',e=>{ult=null;demo=0;go(e)});const sai=()=>{maq.classList.remove('on');ult=null};el.addEventListener('pointerleave',sai);el.addEventListener('pointercancel',sai);el.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')sai()})}
+traço($('#area'),(x,y,v)=>{demo=0;return cortar(x,y,v)});traço(foto,tosaCao);
+let demo=0,dt0=0;
+function quadro(t){
+ repinta();
+ if(demo){const k=(t-dt0)/1500;if(k>1){demo=0;maq.classList.remove('on')}else if(k>0){const l=letras[0],r=cv.getBoundingClientRect(),x=W*(W<760?.12:.07)+k*W*(W<760?.5:.3),y=l.y-l.fs*.32+Math.sin(k*5)*l.fs*.09;maq.classList.add('on');mira={x:r.left+x,y:r.top+y};if(cortar(x,y,6))zum=1;comecou=0}}
+ pos.x+=(mira.x-pos.x)*.45;pos.y+=(mira.y-pos.y)*.45;pos.a+=(Math.max(-26,Math.min(26,(mira.x-pos.x)*1.1))-pos.a)*.2;
+ maq.style.transform=`translate(${pos.x-maq.clientWidth/2}px,${pos.y-8}px) rotate(${pos.a}deg)`;
+ zum*=.9;vib.setAttribute('transform',zum>.05?`translate(${R(-1.6,1.6)*zum},${R(-1,1)*zum})`:'');if(brilho)brilho(zum);
+ sx.clearRect(0,0,SW,SH);const vivos=[];for(const f of tufos){f.b+=.06;f.vy=Math.min(5.2,f.vy+.13);f.vx=f.vx*.98+Math.sin(f.b)*.1;f.x+=f.vx;f.y+=f.vy;f.a+=f.va;if(f.y>SH-8-Math.random()*6){f.y=SH-R(2,12);desenhaTufo(gx,f)}else{desenhaTufo(sx,f);vivos.push(f)}}tufos=vivos;
+ requestAnimationFrame(quadro)}
+/* ---------- fios nas linhas da lista ---------- */
+document.querySelectorAll('.serv li').forEach((li,k)=>{const w=1000;let ps='';for(const cor of ['#8f5222','#bd7733','#dca058']){let p='';for(let i=0;i<(innerWidth<760?130:300);i++){const x=R(0,w),h=R(14,40),d=R(-8,5);p+=`M${x.toFixed(1)} 46q${(d*.2).toFixed(1)} ${(-h*.6).toFixed(1)} ${d.toFixed(1)} ${(-h).toFixed(1)}`}ps+=`<path d="${p}" stroke="${cor}" vector-effect="non-scaling-stroke"/>`}li.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${w} 46" preserveAspectRatio="none" aria-hidden="true">${ps}<line x1="0" x2="${w}" y1="46" y2="46" vector-effect="non-scaling-stroke"/></svg>`)});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('viu',e.isIntersecting)),{rootMargin:'-28% 0px -28%'});document.querySelectorAll('.serv li').forEach(l=>io.observe(l));
+/* ---------- conta ---------- */
+const am=$('#amostra'),mx=am.getContext('2d');let raiz=[],AMW,AMH;
+function montaAm(){const r=am.getBoundingClientRect();AMW=r.width;AMH=r.height;am.width=AMW*D;am.height=AMH*D;mx.setTransform(D,0,0,D,0,0);raiz=[];for(let i=0;i<AMW*3.1;i++)raiz.push({x:R(-10,AMW+10),y:R(0,20),k:R(.6,1.1),c:TONS[Math.random()*6|0],w:R(1.1,2.3),d:R(-.35,.35)});raiz.sort((a,b)=>a.y-b.y)}
+let qa=38,qv=38;const brl=n=>'R$ '+n;
+function conta(){qv=+$('#quanto').value;const b=+document.querySelector('[name=p]:checked').value,v=Math.round((b+qv*.9)/5)*5,min=Math.round((35+b*.18+qv*.75)/5)*5;$('#valor').textContent=brl(v);
+ $('#obs').textContent='Uns '+min+' minutos. '+(qv<15?'Praticamente careca. A gente passa um pano e devolve.':qv<45?'Pelo de respeito, sem drama.':qv<75?'Vai precisar de escova, paciência e um segundo petisco.':'Traga o cachorro, uma foto dele e alguma esperança.')}
+function vento(t){qa+=(qv-qa)*.12;if(am.getBoundingClientRect().top<innerHeight&&am.getBoundingClientRect().bottom>0){mx.clearRect(0,0,AMW,AMH);mx.lineCap='round';const L=6+qa/100*(AMH-40);for(const f of raiz){const l=L*f.k,s=calmo?0:Math.sin(t*.0014+f.x*.012)*l*.16,y=AMH-f.y;mx.strokeStyle=f.c;mx.lineWidth=f.w;mx.beginPath();mx.moveTo(f.x,y);mx.quadraticCurveTo(f.x+f.d*l*.3,y-l*.6,f.x+f.d*l+s,y-l+Math.abs(s)*.4);mx.stroke()}}requestAnimationFrame(vento)}
+$('#quanto').addEventListener('input',conta);document.querySelectorAll('[name=p]').forEach(i=>i.addEventListener('change',conta));
+/* ---------- som, botões ---------- */
+$('#som').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'Desligar o som':'Ligar o som';if(on&&!b.ac){const A=new(window.AudioContext||webkitAudioContext)(),o=A.createOscillator(),o2=A.createOscillator(),f=A.createBiquadFilter(),g=A.createGain();o.type='sawtooth';o.frequency.value=104;o2.type='square';o2.frequency.value=208;f.type='bandpass';f.frequency.value=900;f.Q.value=.8;g.gain.value=0;o.connect(f);o2.connect(f);f.connect(g);g.connect(A.destination);o.start();o2.start();b.ac=A;b.g=g;b.o=o}
+ brilho=on?z=>{b.g.gain.setTargetAtTime(.012+z*.07,b.ac.currentTime,.03);b.o.frequency.setTargetAtTime(104-z*14,b.ac.currentTime,.04)}:null;if(!on&&b.g)b.g.gain.setTargetAtTime(0,b.ac.currentTime,.03)};
+$('#volta').onclick=montaCao;
+let av;$('#marcar').onclick=()=>{const a=$('#aviso');a.textContent='Marca fictícia: aqui abriria o WhatsApp da loja.';a.classList.add('on');clearTimeout(av);av=setTimeout(()=>a.classList.remove('on'),3200)};
+let lw=0;function tudo(){if(Math.abs(innerWidth-lw)<2)return;lw=innerWidth;montar();montaCao();montaAm()}
+document.fonts.load('100px Modak').then(()=>{img.onload=()=>montaCao();img.src='midia/dog1.webp';tudo();conta();if(!calmo){demo=1;dt0=performance.now()+700}requestAnimationFrame(quadro);requestAnimationFrame(vento);addEventListener('resize',tudo);document.body.dataset.ok=1});
+})();
+</script>
+</body>
+</html>
