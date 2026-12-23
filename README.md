@@ -12,7 +12,7 @@ A página inicial é `index.html`.
 
 ## Como abrir
 
-1. **Pelo link**, depois de ligar o GitHub Pages: Settings, Pages, Branch `main`, pasta `/ (root)`. O Pages em conta gratuita exige repositório público.
+1. **Pelo link**: https://matheusmg0550247-collab.github.io/bustautomation-apresentacoes/
 2. **No computador**: baixe o repositório e abra `index.html`.
 
 ## Benchmark
