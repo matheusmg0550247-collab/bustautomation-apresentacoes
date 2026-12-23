@@ -4,9 +4,9 @@ Três apresentações interativas com **marcas fictícias**, feitas para portfó
 
 | Apresentação | Ramo | O que a pessoa faz |
 |---|---|---|
-| [Queda Livre](queda-livre/) | Hamburgueria | Rola a página: o lanche cai 4.000 metros, se monta no ar e pousa. Depois empilha andares e vê o preço subir. |
-| [Dois Turnos](dois-turnos/) | Café de dia, bar à noite | Arrasta o sol: a esquina, o cardápio e o letreiro mudam com a hora. Abre na hora real de quem visita. |
-| [Fiapo](fiapo/) | Banho e tosa | Tosa o nome da marca com o dedo, depois tosa o cachorro. Calcula preço pelo tamanho do pelo. |
+| [Queda Livre](queda-livre/index.html) | Hamburgueria | Rola a página: o lanche cai 4.000 metros, se monta no ar e pousa. Depois empilha andares e vê o preço subir. |
+| [Dois Turnos](dois-turnos/index.html) | Café de dia, bar à noite | Arrasta o sol: a esquina, o cardápio e o letreiro mudam com a hora. Abre na hora real de quem visita. |
+| [Fiapo](fiapo/index.html) | Banho e tosa | Tosa o nome da marca com o dedo, depois tosa o cachorro. Calcula preço pelo tamanho do pelo. |
 
 A página inicial é `index.html`.
 
