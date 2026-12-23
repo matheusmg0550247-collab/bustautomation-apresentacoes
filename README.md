@@ -1,6 +1,29 @@
-# Bustautomation: apresentações
+# Bustautomation: vídeos e apresentações
 
-Três apresentações interativas com **marcas fictícias**, feitas para portfólio. Abrem em qualquer navegador, no celular e no computador, sem instalar nada.
+Três vídeos de 15 segundos e três apresentações interativas com **marcas fictícias**, feitos para portfólio. Abrem em qualquer navegador, no celular e no computador, sem instalar nada.
+
+**Ver tudo no ar:** https://matheusmg0550247-collab.github.io/bustautomation-apresentacoes/
+
+## Vídeos
+
+Verticais (1080 × 1920), 15 segundos, com locução, música e som.
+
+| Vídeo | Ramo | História | Baixar em alta |
+|---|---|---|---|
+| Queda Livre | Hamburgueria | O lanche se monta no céu e cai no prato de quem espera. | [MP4](videos/alta/Queda_Livre_15s.mp4) |
+| Dois Turnos | Café de dia, bar à noite | A mesma esquina da manhã à noite. O letreiro pintado vira néon. | [MP4](videos/alta/Dois_Turnos_15s.mp4) |
+| Fiapo | Banho e tosa | O Bolacha some numa nuvem de pelo e volta tosado. O pug espirra. | [MP4](videos/alta/Fiapo_15s.mp4) |
+
+As versões leves que tocam no site e as legendas estão em [`videos/`](videos/).
+
+## Artes para o Instagram
+
+| Arte | Tamanho |
+|---|---|
+| [Foto de perfil](artes/Bustautomation_Perfil_Instagram.jpg) | 1080 × 1080 |
+| [Post de preços](artes/Bustautomation_Precos_Instagram.jpg) | 1080 × 1440 (3:4) |
+
+## Apresentações
 
 | Apresentação | Ramo | O que a pessoa faz |
 |---|---|---|
@@ -38,5 +61,5 @@ A lição foi de método. Nenhum texto, imagem ou código foi copiado.
 
 - As marcas, os preços, os horários e os textos são inventados. Os botões de pedido só mostram um aviso.
 - As páginas têm `noindex` para não aparecerem no Google como se fossem lojas de verdade.
-- Imagens e vídeo criados com inteligência artificial no Higgsfield.
+- Imagens, vídeos, vozes e música criados com inteligência artificial no Higgsfield.
 - Fontes Anybody, Archivo, Figtree, Modak, Onest, Shrikhand e Tilt Neon, todas sob a licença SIL Open Font License 1.1.
